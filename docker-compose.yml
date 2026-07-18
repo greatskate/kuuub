@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ~/.kube/config:/root/.kube/config-original:ro
+    environment:
+      - KUBECONFIG=/root/.kube/config-original
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
